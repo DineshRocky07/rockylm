@@ -1,5 +1,7 @@
 # RockyLM / TinyGPT
 
+**Start learning** · [Teach a model what comes next](HANDS-ON.md)
+
 **First deliverable:** train a tiny next-token predictor on CPU, reload its checkpoint, and generate one sample. The training result still needs verification.
 
 [Architecture and tensor shapes](ARCHITECTURE.md) · [Learning sessions](LEARNING.md) · [Project tracker](https://github.com/DineshRocky07/project-tracker)
