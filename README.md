@@ -1,5 +1,7 @@
 # RockyLM / TinyGPT
 
+**[Read me first · Rocky’s worked examples and attention walkthrough](READ-ME-FIRST.md)**
+
 **Start here:** [Build your first tiny language model in nine stages](LEARNING.md) · [Run the single-neuron and tokenizer lab](first_steps.py)
 
 **First deliverable:** train a tiny next-token predictor on CPU, reload its checkpoint, and generate one sample. The training result still needs verification.
