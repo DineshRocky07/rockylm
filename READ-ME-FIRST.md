@@ -69,3 +69,14 @@ For each future lesson on main, append the file name, one prediction, the observ
 Run **py -3 unequal_attention.py**. [Open the lesson](unequal_attention.py). At the u in cup, the query stays 1 and the visible values stay [8, 8] and [2, 4]. First, both keys equal 1 and the mix is [5, 6]. Then the key for c increases to 2. Predict which direction each component moves.
 
 The visible scores are now 2 and 1. Softmax gives c about 73.11% and u about 26.89%. Mixing the same values produces [6.39, 6.92] after rounding. Both components move toward the value carried by c. These percentages describe attention to the input letters. A later output layer will produce next-letter probabilities.
+
+### Lesson 5 · Turn context into a next-letter guess
+
+Run **py -3 output_layer.py**. [Open the lesson](output_layer.py). Reuse the equal-attention case at u. The vector is [5, 6]. Give each candidate ending a row of example output weights. Multiply matching entries and add them.
+
+| Ending | Calculation | Score | Output probability |
+| --- | --- | --- | --- |
+| p | 5 × 0 + 6 × 0.5 | 3 | 88.1% |
+| t | 5 × 0.2 + 6 × 0 | 1 | 11.9% |
+
+Greedy decoding picks p, giving cup. If the training word is cut, the target is t. Its cross-entropy loss is −ln(0.1192) ≈ 2.127. The example uses two candidate letters and hand-picked weights so you can check it on paper. In the full model there will be one output row per vocabulary token, updated during training.
