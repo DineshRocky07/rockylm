@@ -1,5 +1,7 @@
 # RockyLM · Read me first
 
+Follow the [neuron formula in the actual code](README.md#where-the-neuron-formula-lives), the [file-by-file explanation](README.md#what-each-lesson-does-and-why-it-exists), and the [steps from decoder to chatbot](README.md#how-the-pieces-become-one-chatbot).
+
 ## V1 · Core logic in one walkthrough
 
 **Tomorrow, start with one question:** how does RockyLM go from seeing cu to learning that t was the correct next letter in cut?

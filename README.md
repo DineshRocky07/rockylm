@@ -8,6 +8,45 @@
 
 [Architecture and tensor shapes](ARCHITECTURE.md) · [Learning sessions](LEARNING.md) · [Project tracker](https://github.com/DineshRocky07/project-tracker)
 
+## Where the neuron formula lives
+
+Open [train_neuron in first_steps.py](first_steps.py) and find the line below.
+
+~~~python
+errors = [weight * x + bias - y for x, y in points]
+~~~
+
+Read it in two pieces. First compute the prediction, **weight × input + bias**. Then subtract the known answer, **y**, to get the signed error. The script learns a weight of 2 and a bias of 1. For input 3 it predicts 2 × 3 + 1 = 7. The square-and-average calculation on the next line scores those predictions. The weight and bias updates change how the neuron responds on the next pass.
+
+Now open [next_letter_scores in output_layer.py](output_layer.py). Look for this expression:
+
+~~~python
+sum(x * w for x, w in zip(vector, weights, strict=True))
+~~~
+
+This is the same idea with **two inputs**. Take the attention vector [5, 6]. Each possible letter has one output unit with its own pair of weights. For p, the score is 5 × 0 + 6 × 0.5 = 3. For t, it is 5 × 0.2 + 6 × 0 = 1. This exercise omits a bias term, equivalent to setting it to zero. The two scores go into softmax. In a full network, the outputs of earlier layers become the inputs of later layers, and training adjusts weights throughout that chain.
+
+## What each lesson does and why it exists
+
+| File | What goes in and what comes out | Why we use it |
+| --- | --- | --- |
+| [first_steps.py](first_steps.py) | Number pairs → predictions → errors → updated weight and bias. | Learn what a trainable parameter does before dealing with text. |
+| [data.py](data.py) | A word becomes IDs. For cut, the input letters are cu and their targets are ut. | Each position needs a known answer so training can score the guess. |
+| [bigram.py](bigram.py) | Adjacent-letter counts become next-letter probabilities. | Gives us a simple baseline for judging whether extra context helps. |
+| [model.py](model.py) | The visible queries, keys and values produce a weighted mix. At u the example gives [5, 6]. | Earlier letters can influence the guess while the future letter stays hidden. |
+| [unequal_attention.py](unequal_attention.py) | Change one key and rerun the same attention function. The mix moves toward the letter with the better match. | See exactly what changes when one clue receives more attention. |
+| [output_layer.py](output_layer.py) | Calls attention, then turns its vector into scores for p and t. | A context vector needs to become a choice among vocabulary entries. |
+| [train_output.py](train_output.py) | Reuses the scoring function with the known vector. One update increases the probability of t from 11.9% to 28.4%. | Shows where learning changes the weights and lowers the loss. |
+
+## How the pieces become one chatbot
+
+**What runs today.** The output lesson calls the attention function directly. The training lesson imports the same scoring function and supplies its input vector by hand. The bigram script runs independently as a comparison. The next build milestone is a single trainable decoder that accepts arbitrary supported text.
+
+1. **Build and train the decoder.** Tokenize training text and create shifted targets. Look up a learned vector for each ID and add position information. Learned linear layers produce queries, keys and values. Causal attention mixes the visible clues. A feed-forward network applies a linear layer, an activation and another linear layer to each position. The output layer scores every vocabulary token. Cross entropy and backpropagation teach all these layers together.
+2. **Save and generate.** Check loss on held-out text with weights fixed. Save the trained weights, dimensions and vocabulary together. Reload them, encode a prompt, pick one next token, append it, and repeat. The first end-to-end demonstration is a text continuation.
+3. **Teach conversation.** Train on examples with consistently marked user and assistant turns and an end-of-turn marker. This gives the model examples of what an answer looks like. Reply quality depends on the training data and model capacity.
+4. **Handle one live turn.** For a user message such as “Hi”, the chat program formats the history and the new user turn, then starts an assistant turn. It runs generation until the end marker or token limit, displays the decoded answer, and adds it to the history for the next turn.
+
 ## Inside a tiny language model
 
 ![Encode → Embed → Attend → Predict → Learn](architecture-flow.svg)
