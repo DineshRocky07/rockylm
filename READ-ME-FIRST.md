@@ -80,3 +80,9 @@ Run **py -3 output_layer.py**. [Open the lesson](output_layer.py). Reuse the equ
 | t | 5 × 0.2 + 6 × 0 | 1 | 11.9% |
 
 Greedy decoding picks p, giving cup. If the training word is cut, the target is t. Its cross-entropy loss is −ln(0.1192) ≈ 2.127. The example uses two candidate letters and hand-picked weights so you can check it on paper. In the full model there will be one output row per vocabulary token, updated during training.
+
+### Lesson 6 · Learn from one prediction
+
+Run **py -3 train_output.py**. [Open the code](train_output.py). Start with the same vector and output weights as lesson 5. On the training word cut, the desired probability for t is 1 and for p is 0. The gradient of cross entropy with respect to each score is its predicted probability minus its desired probability. For t this is about 0.119 − 1 = −0.881. Multiplying by each input feature gives the gradient for its output weight. Subtracting a small multiple of that gradient updates the weight.
+
+Run the same input before and after this single update. Compare the probability of t and its loss. This experiment trains the output layer on one example; validation on separate text comes later.
