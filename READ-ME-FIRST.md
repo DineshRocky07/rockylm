@@ -1,5 +1,42 @@
 # RockyLM · Read me first
 
+## V1 · Core logic in one walkthrough
+
+**Tomorrow, start with one question:** how does RockyLM go from seeing cu to learning that t was the correct next letter in cut?
+
+| Step | File | What happens |
+| --- | --- | --- |
+| Learn one neuron | [first_steps.py](first_steps.py) | A weight and bias change until the predicted numbers fit three examples. |
+| Prepare the answer key | [data.py](data.py) | For cut, the input row is cu and the target row is ut. At the second position the target is t. |
+| Compare with a baseline | [bigram.py](bigram.py) | Count adjacent letters to get a simple next-letter predictor. |
+| Mix visible clues | [model.py](model.py), [unequal_attention.py](unequal_attention.py) | At u, c and u are visible. Equal attention gives [5, 6]. Increasing the key for c moves the mix toward its value. |
+| Score the endings | [output_layer.py](output_layer.py) | Turn [5, 6] into scores for p and t, then probabilities. |
+| Learn from the example | [train_output.py](train_output.py) | With target t, one update raises its probability from 11.9% to 28.4%. Loss falls from 2.127 to 1.259. |
+
+### Where is the neural network?
+
+Think back to one neuron multiplying its input by a weight. Each output letter now has a row of weights and receives two input numbers. For p, the calculation is 5 × 0 + 6 × 0.5 = 3. For t it is 5 × 0.2 + 6 × 0 = 1. Those two scores come from the same input. The different weights make each output respond differently. During training the optimizer changes those weights.
+
+The V1 attention examples use hand-chosen queries, keys and values. The output lesson actually calls the attention function. The training lesson starts from its known result [5, 6] and updates only the output layer. In a complete decoder, token IDs select learned embeddings. Learned matrices turn them into queries, keys and values. Training then adjusts those earlier layers too.
+
+### How would one chat turn work?
+
+Imagine you type Hi. A chat program formats your message with a user role and the start of an assistant turn. A tokenizer turns that text into IDs. A trained decoder reads the IDs, mixes their context and scores possible next tokens. Generation chooses one token, appends it, and runs the decoder again. At an end token or length limit, the interface displays the decoded reply.
+
+**Next build milestone:** connect embeddings, positions, attention, a feed-forward layer and a full-vocabulary output layer into one decoder. Train it on many text windows, measure held-out loss, save the weights and reload them to generate a continuation. Conversation adds dialogue training examples, a turn format and a chat loop.
+
+### Five-minute review
+
+Run these from the repository folder:
+
+~~~powershell
+py -3 model.py
+py -3 output_layer.py
+py -3 train_output.py
+~~~
+
+Find [5, 6] in the first result. Find the probability of t in the second. Before running the third, predict how that probability should change after training on cut. The worked calculations follow below.
+
 ## Start with the line you are running
 
 Open [model.py](model.py). Imagine three cards on the desk spelling **c u p**. Each outer list has three rows, one per card. The brackets inside each row hold a vector, which is simply a list of numbers. This lesson chooses the numbers by hand so you can check every step. A trained Transformer creates these vectors from token representations using learned matrices.

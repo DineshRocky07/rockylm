@@ -1,6 +1,6 @@
 # RockyLM / TinyGPT
 
-**[Read me first · Rocky’s worked examples and attention walkthrough](READ-ME-FIRST.md)**
+**[V1 core logic · Start here for the worked examples and path to chat](READ-ME-FIRST.md)**
 
 **Start here:** [Build your first tiny language model in nine stages](LEARNING.md) · [Run the single-neuron and tokenizer lab](first_steps.py)
 
