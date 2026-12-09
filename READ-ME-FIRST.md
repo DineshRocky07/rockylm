@@ -63,3 +63,9 @@ During training, backpropagation computes gradients and the optimizer updates we
 **Next exercise · Unequal attention.** Keep the values fixed and try a larger key for c. Predict which value the mix moves toward before running it. Recalculate the expected result for that experiment.
 
 For each future lesson on main, append the file name, one prediction, the observed output and one sentence explaining the result. Keep the earlier exercises so you can revisit them.
+
+### Lesson 4 · Unequal attention
+
+Run **py -3 unequal_attention.py**. [Open the lesson](unequal_attention.py). At the u in cup, the query stays 1 and the visible values stay [8, 8] and [2, 4]. First, both keys equal 1 and the mix is [5, 6]. Then the key for c increases to 2. Predict which direction each component moves.
+
+The visible scores are now 2 and 1. Softmax gives c about 73.11% and u about 26.89%. Mixing the same values produces [6.39, 6.92] after rounding. Both components move toward the value carried by c. These percentages describe attention to the input letters. A later output layer will produce next-letter probabilities.
