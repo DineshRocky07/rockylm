@@ -20,3 +20,7 @@ The first V2 finish line is a reproducible text continuation. Dialogue examples 
 ### Lesson 1 is runnable
 
 From the RockyLM folder run **py -3 v2/data.py**. The vocabulary reserves ID 0 for unknown characters, then assigns IDs in training-text order. For cup the inputs are [1, 2] and the targets are [2, 3]. For cut the last target changes to 4. A held-out letter such as b in cub uses the existing unknown ID. Keeping the vocabulary fixed lets validation and generation interpret IDs consistently.
+
+### Lesson 2 · Run the decoder
+
+From the repository root run **.\.venv\Scripts\python.exe v2/model.py** using the PyTorch environment. [model.py](model.py) converts the two input IDs into vectors, applies masked attention and a feed-forward layer, and produces five scores at each position. These are initial, untrained scores. The demo checks the shape and verifies that changing the later token cannot change the earlier scores. Next, train these scores against the shifted targets.
