@@ -192,3 +192,19 @@ This is a design example for the personal assistant. The ticket model has a limi
 If tomorrow's note says embeddings, the same answer pattern could produce “Study embeddings. Look up the vector for one token.” Updating the note changes the topic without changing model weights.
 
 **Before V5:** prepare personal dialogue examples, train the RockyLM decoder to write full answers, add short conversation history, and evaluate familiar questions and paraphrases. Save a fixed test set so V5 can compare the same prompts across models. Personal document retrieval comes in V6.
+
+## Local personal question experiment
+
+~~~mermaid
+flowchart LR
+    A["V4 personal.pt"] --> B["Fine-tune on local examples"]
+    B --> C["Separate profile.pt"]
+    C --> D["Ask one question"]
+    D --> E["Generate the reply character by character"]
+~~~
+
+On the training laptop run **.\.venv\Scripts\python.exe -B v4/ask_me.py**. Type /quit to exit. Each question starts with empty history. The model generates from weights alone during chat.
+
+For a new setup, first build personal.pt. Create v4/profile_local/questions.json as a JSON object mapping each short answer to a list of practice questions. For example, {"my favorite color is blue.": ["what color do i like", "my favorite color"]}. Use lowercase prompts without trailing question marks. Keep the formatted example within 64 characters and replies under 36 characters. Run the command above with --train to train from personal.pt and replace the local profile checkpoint. The personal examples and profile weights should stay local.
+
+The first run used 22 practice questions for 600 epochs. All 22 practiced replies matched. Three fresh phrasings produced zero fully correct answers. This demonstrates memorization. Check a new wording before trusting a response.
