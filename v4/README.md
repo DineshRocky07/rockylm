@@ -120,3 +120,28 @@ Use a Python virtual environment with PyTorch. Run the scripts in order if start
 .\.venv\Scripts\python.exe -B v3/finetune.py
 .\.venv\Scripts\python.exe -B v4/train_chat.py
 ~~~
+
+## Where does my personal data go?
+
+**Question:** What should I study today?
+
+~~~mermaid
+flowchart LR
+    A["Training examples"] --> B["Learn a short reply with one exercise"]
+    C["Current project notes"] --> D["Retrieve the next topic"]
+    B --> E["Generate a reply"]
+    D --> E
+    E --> F["Study attention. Try mixing 8 and 2 equally."]
+~~~
+
+This is a design example for the personal assistant. The ticket model has a limited set of labels.
+
+| What you want | Example | First approach |
+| --- | --- | --- |
+| Communication style | Use simple English | Start with a prompt on an instruction-following model. Fine-tune if needed. |
+| How to answer | Give one explanation and one exercise | Teach the pattern with example answers during fine-tuning. |
+| Current facts | Today's topic is attention | Retrieve the latest note with RAG. |
+
+If tomorrow's note says embeddings, the same answer pattern could produce “Study embeddings. Look up the vector for one token.” Updating the note changes the topic without changing model weights.
+
+**Before V5:** prepare personal dialogue examples, train the RockyLM decoder to write full answers, add short conversation history, and evaluate familiar questions and paraphrases. Save a fixed test set so V5 can compare the same prompts across models. Personal document retrieval comes in V6.
