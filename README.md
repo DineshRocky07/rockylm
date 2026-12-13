@@ -1,14 +1,46 @@
-# RockyLM / TinyGPT
+# RockyLM · A tiny language model from scratch
 
-**[V2 · Build one connected model](v2/README.md)**
+**V2 complete.** We trained a 16,246-parameter character Transformer on CPU and verified that its saved weights reproduce a continuation. [Open the illustrated V2 review](v2/README.md) · [Revisit the V1 examples](READ-ME-FIRST.md) · [See the architecture](ARCHITECTURE.md)
 
-**[V1 core logic · Start here for the worked examples and path to chat](READ-ME-FIRST.md)**
+## Morning review · From one neuron to a sentence
 
-**Start here:** [Build your first tiny language model in nine stages](LEARNING.md) · [Run the single-neuron and tokenizer lab](first_steps.py)
+Read the rows in order. Cover the last column first and try to predict the result.
 
-**First deliverable:** train a tiny next-token predictor on CPU, reload its checkpoint, and generate one sample. The training result still needs verification.
+| Step | What to do | What to look for |
+| --- | --- | --- |
+| 1. [Neuron](first_steps.py) | Multiply an input by its weight and add the bias. | With weight 2 and bias 1, input 3 gives 7. Training adjusts those two numbers. |
+| 2. [Tokens](v2/data.py) | Assign each character an ID. Shift the row by one position. | For cup, the inputs are cu and the targets are up. The original text supplies the answer key. |
+| 3. [Baseline](bigram.py) | Count which letters follow the current letter. | A bigram sees only the last character. It gives us a simple comparison. |
+| 4. [Attention](model.py) | Score the visible clues and mix their values. | At u, equal shares of [8,8] and [2,4] give [5,6]. Future letters contribute zero. |
+| 5. [Output](output_layer.py) | Apply a different row of weights for each possible next letter. | In the two-letter exercise, p scores 3 and t scores 1. |
+| 6. [Training](train_output.py) | Check the target probability, calculate loss, and update the weights. | For cut, one step raises the probability of t from 11.9% to 28.4%. |
+| 7. [Full decoder](v2/model.py) | Connect embeddings, position, attention, feed-forward layers and output scores. | Gradients can now reach the earlier layers as well. |
+| 8. [Validation](v2/train.py) | Score four held-out sentences without updating the model. | Final loss was 0.555 versus 1.796 for the bigram baseline. Best recorded loss was 0.489 at step 80. |
+| 9. [Generation](v2/generate.py) | Reload the saved weights and append one character per pass. | The prompt “rocky cuts ” produced “the cake.” |
 
-[Architecture and tensor shapes](ARCHITECTURE.md) · [Learning sessions](LEARNING.md) · [Project tracker](https://github.com/DineshRocky07/project-tracker)
+## Try it · Predict the next letter before RockyLM does
+
+On the original Windows machine, use the checkpoint already saved in v2. For a fresh checkout, create a Python virtual environment named .venv, install PyTorch there, then run v2/train.py once with that interpreter. The training script creates a new local checkpoint.
+
+~~~powershell
+cd C:\Void\RockyLM
+.\.venv\Scripts\python.exe v2/explore.py
+~~~
+
+Try **rocky cuts** with a space after cuts, then **what is your name?**. [The explorer](v2/explore.py) shows the top three choices for the first new character among known characters, then prints the generated ending. Each prompt starts fresh. Type /quit to stop.
+
+| Verified prompt | Top next character | Generated ending |
+| --- | --- | --- |
+| "rocky cuts " | t at 98.93% | "the cake." |
+| "what is your name?" | k at 92.54% | "k." |
+
+The second example shows why a high next-letter probability can still produce a poor answer. The training set contained twelve name-and-action sentences. Both w and ? map to the unknown ID. The model learned patterns in those sentences and has no examples of how to answer a question.
+
+## Future experiments · Unscheduled
+
+- [ ] **Fine-tuning lab.** Keep the V2 checkpoint as a baseline. Train a copy on a small set of new examples using supported characters. Hold some examples back. Compare before and after on the same prompts, including old examples to check for forgetting.
+- [ ] **Small dialogue experiment.** Design a turn format, handle missing characters, train on examples of a narrow task and test unseen paraphrases. Add conversation history and a stopping rule.
+- [ ] **General-purpose chatbot comparison.** Try the same prompts on a broadly trained conversational model. Score factual correctness, instruction following and follow-up questions. A general-purpose chatbot can work across many topics and use previous turns. That capability requires much broader learning than the V2 dataset supports.
 
 ## Where the neuron formula lives
 
