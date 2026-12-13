@@ -1,5 +1,7 @@
 # RockyLM · A tiny language model from scratch
 
+**[V4 · Visual review and interactive ticket assistant](v4/README.md)**
+
 **[V3 · Fine-tune a copy and compare the two checkpoints](v3/README.md)**
 
 **V2 complete.** We trained a 16,246-parameter character Transformer on CPU and verified that its saved weights reproduce a continuation. [Open the illustrated V2 review](v2/README.md) · [Revisit the V1 examples](READ-ME-FIRST.md) · [See the architecture](ARCHITECTURE.md)
