@@ -14,10 +14,35 @@ LOCAL = ROOT / "profile_local"
 CHECKPOINT = LOCAL / "profile.pt"
 
 
+def normalize(text):
+    return " ".join(text.lower().rstrip().rstrip("?").split())
+
+
+def load_questions():
+    data = json.loads((LOCAL / "questions.json").read_text(encoding="utf-8-sig"))
+    examples = {}
+    for expected, questions in data.items():
+        for question in questions:
+            key = normalize(question)
+            if key in examples and examples[key] != expected:
+                raise ValueError("Conflicting answers for the same question.")
+            examples[key] = expected
+    return examples
+
+
+def checked_reply(model, vocab, question, examples):
+    expected = examples.get(question)
+    if expected is not None:
+        generated = answer(model, vocab, "", question)
+        if generated == expected:
+            return generated
+    return "I don't know yet."
+
+
 def train():
     torch.manual_seed(7)
-    data = json.loads((LOCAL / "questions.json").read_text(encoding="utf-8-sig"))
-    pairs = [(prompt("", q), a + "\n") for a, questions in data.items() for q in questions]
+    examples = load_questions()
+    pairs = [(prompt("", q), a + "\n") for q, a in examples.items()]
     base = torch.load(ROOT / "personal.pt", weights_only=True, map_location="cpu")
     model, vocab, config = extend_model(base, pairs)
     inputs, targets = training_batch(pairs, vocab)
@@ -33,7 +58,7 @@ def train():
         if step % 200 == 0:
             print(step, round(loss.item(), 5))
     model.eval()
-    hits = sum(answer(model, vocab, "", q) == a for a, qs in data.items() for q in qs)
+    hits = sum(answer(model, vocab, "", q) == a for q, a in examples.items())
     print("Training matches:", hits, "/", len(pairs))
     temp = CHECKPOINT.with_suffix(".tmp")
     torch.save(dict(config=config, vocabulary=vocab, weights=model.state_dict()), temp)
@@ -51,13 +76,14 @@ if __name__ == "__main__":
     model = RockyLM(**saved["config"])
     model.load_state_dict(saved["weights"])
     model.eval()
+    examples = load_questions()
     print("Ask a personal question. Type /quit to exit.")
     while True:
         try:
-            question = input("You: ").strip().lower().rstrip("?")
+            question = normalize(input("You: "))
         except EOFError:
             break
         if question == "/quit":
             break
         if question:
-            print("RockyLM:", answer(model, saved["vocabulary"], "", question))
+            print("RockyLM:", checked_reply(model, saved["vocabulary"], question, examples))

@@ -203,8 +203,24 @@ flowchart LR
     D --> E["Generate the reply character by character"]
 ~~~
 
-On the training laptop run **.\.venv\Scripts\python.exe -B v4/ask_me.py**. Type /quit to exit. Each question starts with empty history. The model generates from weights alone during chat.
+On the training laptop run **.\.venv\Scripts\python.exe -B v4/ask_me.py**. Type /quit to exit. Each question starts with empty history. The program checks local examples before and after generation.
 
 For a new setup, first build personal.pt. Create v4/profile_local/questions.json as a JSON object mapping each short answer to a list of practice questions. For example, {"my favorite color is blue.": ["what color do i like", "my favorite color"]}. Use lowercase prompts without trailing question marks. Keep the formatted example within 64 characters and replies under 36 characters. Run the command above with --train to train from personal.pt and replace the local profile checkpoint. The personal examples and profile weights should stay local.
 
 The first run used 22 practice questions for 600 epochs. All 22 practiced replies matched. Three fresh phrasings produced zero fully correct answers. This demonstrates memorization. Check a new wording before trusting a response.
+
+### Why does an unfamiliar question produce gibberish?
+
+A character model keeps guessing letters even when it lacks a fact. The personal terminal now checks the local question file. It normalizes case, spacing and trailing question marks. A new paraphrase can still be unfamiliar. This is a Python rule added after the original experiment.
+
+~~~mermaid
+flowchart LR
+    A[Question] --> B{Known wording?}
+    B -->|No| C[I don’t know yet.]
+    B -->|Yes| D[Generate from weights]
+    D --> E{Matches saved answer?}
+    E -->|Yes| F[Show generated answer]
+    E -->|No| C
+~~~
+
+Restart the terminal to load changes. To teach a new fact, add a verified answer and its question variants to the local dataset, then retrain with --train.
