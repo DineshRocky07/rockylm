@@ -1,0 +1,6 @@
+[
+  {"user": "my account is locked", "assistant": "access"},
+  {"user": "i cannot sign in", "assistant": "access"},
+  {"user": "the printer is jammed", "assistant": "hardware"},
+  {"user": "my monitor is broken", "assistant": "hardware"}
+]

@@ -62,3 +62,27 @@ On a fresh clone use the V2 training lesson first to create the base checkpoint.
 ~~~
 
 **Review question:** which set improved and which set became harder? Explain that trade-off before moving to the dialogue lesson.
+
+## Morning review · Epochs, batches and an office example
+
+**One epoch means one pass through the training set.** A batch is a group processed together. In our loop, each batch produces one weight update. A sentence presentation means one encounter with one sentence, including repeats.
+
+| Example | Sentences | Batch size | Epochs | Updates per epoch | Total updates | Sentence presentations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V2 | 12 | 12 | 120 | 1 | 120 | 1,440 |
+| V3 | 6 | 6 | 60 | 1 | 60 | 360 |
+| Practice | 100 | 5 | 5 | 20 | 100 | 500 |
+
+In the practice row, 100 divided by 5 gives 20 batches in one pass. Five complete passes give 5 epochs and 100 × 5 = 500 presentations. With a batch size of 100 instead, the same five passes take just five updates.
+
+V2 started with random weights. V3 loaded those 16,246 learned numbers and adjusted them using six new sentences. The parameter count stayed the same because the network kept its shape. AdamW used a smaller learning rate (0.0005 versus 0.003) to make more gradual adjustments.
+
+### How to read both losses
+
+Treat the two sets as two quizzes. On new patterns the loss fell from 1.269 to 0.587. On original patterns it rose from 0.555 to 0.641. Lower loss means the actual next letters received better probability scores on average. The two quizzes have only two and four examples respectively. Check individual completions too.
+
+### Office example · Route a support ticket
+
+An IT team collects reviewed tickets, removes sensitive details and labels each request with a team. The example “my account is locked” gets the label “access”. The team fine-tunes a copy of a model on these pairs. It then tests fresh phrasings and measures how often the predicted team matches a human label. Once deployed, a new ticket gets a prediction using saved weights. Staff review unclear cases and can add corrected examples to a future training run.
+
+[Next lesson · Format a request and the expected reply](../v4/README.md)
