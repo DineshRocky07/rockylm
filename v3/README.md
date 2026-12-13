@@ -86,3 +86,23 @@ Treat the two sets as two quizzes. On new patterns the loss fell from 1.269 to 0
 An IT team collects reviewed tickets, removes sensitive details and labels each request with a team. The example “my account is locked” gets the label “access”. The team fine-tunes a copy of a model on these pairs. It then tests fresh phrasings and measures how often the predicted team matches a human label. Once deployed, a new ticket gets a prediction using saved weights. Staff review unclear cases and can add corrected examples to a future training run.
 
 [Next lesson · Format a request and the expected reply](../v4/README.md)
+
+## Why fine-tune if a system prompt can give instructions?
+
+A **system prompt** gives a model instructions when it receives a request. The weights stay fixed. **Fine-tuning** changes the saved weights by training on examples of the behavior you want. You can use both together.
+
+### Try a prompt first
+
+Imagine an office ticket assistant built on a model that already follows instructions. Its system prompt says:
+
+> Return one label. Use access for login problems, hardware for broken devices, and review for unclear requests.
+
+An employee writes “I forgot my password.” The expected reply is “access”. Test the prompt on fresh tickets that people have already labeled. If the results meet your accuracy and cost goals, keep using the prompt.
+
+### When is training worth trying?
+
+Suppose the model repeatedly misroutes “badge reader offline” even after you explain that the office classifies broken readers as hardware. Collect reviewed examples of the confusing cases and fine-tune a copy. Compare it with the prompted model on the same unseen tickets. Check wrong routes, unnecessary reviews and performance on previously easy cases. Keep the tuned model only if the results justify the extra work. A changing on-call roster belongs in a live lookup.
+
+### How this applies to RockyLM
+
+V3 practiced changing weights on six new sentences. V4 begins with examples of requests and replies. The tiny character decoder has learned sentence continuations and has no built-in system role. Writing an instruction into its input gives it more characters to continue. It needs examples or prior training to learn what those instructions mean. The ticket example above is a proposed experiment.
