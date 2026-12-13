@@ -1,0 +1,64 @@
+# V3 · Fine-tuning RockyLM
+
+**Question for this experiment:** can the model learn “bakes the cake” and “packs the box” while retaining its older phrases?
+
+Fine-tuning means starting with weights learned in an earlier run and updating them on new examples. We reuse all 16,246 parameters, the same architecture and the same character IDs. Both checkpoints stay local. V3 is a small experiment in adapting a text predictor.
+
+~~~mermaid
+flowchart TD
+  A[V2 checkpoint] --> B[Load a working copy]
+  C[Six training sentences] --> D[Predict next letters]
+  B --> D
+  D --> E[Measure cross entropy]
+  E --> F[Update weights with AdamW]
+  F -->|Repeat for 60 epochs total| D
+  F --> G[Save and reload V3]
+  G --> H[Compare on identical held-out sentences]
+  A --> H
+~~~
+
+## Run the comparison first
+
+From Windows PowerShell with both local checkpoints present:
+
+~~~powershell
+cd C:\Void\RockyLM
+.\.venv\Scripts\python.exe -B v3/compare.py
+~~~
+
+Read each pair of numbers going from V2 to V3. Lower loss means better next-character predictions on average on that set.
+
+| Held-out set | V2 | V3 | Interpretation |
+| --- | ---: | ---: | --- |
+| Two new combinations | 1.269 | 0.587 | Better scores on the new patterns |
+| Four original V2 combinations | 0.555 | 0.641 | Some old performance was lost |
+
+A loss increase on four old examples is a warning sign for forgetting. A larger evaluation would help distinguish that from random variation. Severe loss of previous abilities after new training is called catastrophic forgetting.
+
+## Trace the files in order
+
+1. [dataset.txt](dataset.txt) contains six lines. The word “bakes” appears with three names, but never with Asha. “Packs” appears with three names, but never with Rocky. These two missing combinations are the new quiz.
+2. [finetune.py](finetune.py) loads V2 into memory. The V2 batch function shifts the input characters by one position to create targets. A batch is the group of examples used for one update. Here the batch contains all six sentences.
+3. Each epoch is one pass through the dataset. For this full batch, 60 epochs mean 60 updates. The optimizer clears old gradients, computes loss, runs backward to calculate new gradients, then adjusts every trainable layer. The learning rate 0.0005 controls step size. V2 used 0.003.
+4. The script saves a temporary checkpoint, reloads it, checks the scores and replaces the local V3 checkpoint. [compare.py](compare.py) loads each model with gradients disabled. Both see the same six held-out sentences and three prompts.
+
+## Read the actual completions
+
+| Prompt | V2 | V3 |
+| --- | --- | --- |
+| asha b | asha bohes the cup. | asha backs the box. |
+| rocky p | rocky peads the book. | rocky peads the box. |
+| rocky cuts | rocky cuts the cake. | rocky cuts the cake. |
+
+Why can the loss improve while a word is still wrong? During scoring the model sees the correct prefix at every step. During generation it feeds its own guesses back in. One wrong character can send the rest of the sentence in a different direction. Also, the average loss includes easier letters such as those in “the”.
+
+## Repeat the training
+
+On a fresh clone use the V2 training lesson first to create the base checkpoint. With the existing V2 file, run these commands. The first refreshes only the V3 checkpoint. The second reads both files.
+
+~~~powershell
+.\.venv\Scripts\python.exe -B v3/finetune.py
+.\.venv\Scripts\python.exe -B v3/compare.py
+~~~
+
+**Review question:** which set improved and which set became harder? Explain that trade-off before moving to the dialogue lesson.

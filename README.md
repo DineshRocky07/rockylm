@@ -1,5 +1,7 @@
 # RockyLM · A tiny language model from scratch
 
+**[V3 · Fine-tune a copy and compare the two checkpoints](v3/README.md)**
+
 **V2 complete.** We trained a 16,246-parameter character Transformer on CPU and verified that its saved weights reproduce a continuation. [Open the illustrated V2 review](v2/README.md) · [Revisit the V1 examples](READ-ME-FIRST.md) · [See the architecture](ARCHITECTURE.md)
 
 ## Morning review · From one neuron to a sentence
@@ -38,7 +40,7 @@ The second example shows why a high next-letter probability can still produce a 
 
 ## Future experiments · Unscheduled
 
-- [ ] **Fine-tuning lab.** Keep the V2 checkpoint as a baseline. Train a copy on a small set of new examples using supported characters. Hold some examples back. Compare before and after on the same prompts, including old examples to check for forgetting.
+- [x] **Fine-tuning lab.** Keep the V2 checkpoint as a baseline. Train a copy on a small set of new examples using supported characters. Hold some examples back. Compare before and after on the same prompts, including old examples to check for forgetting.
 - [ ] **Small dialogue experiment.** Design a turn format, handle missing characters, train on examples of a narrow task and test unseen paraphrases. Add conversation history and a stopping rule.
 - [ ] **General-purpose chatbot comparison.** Try the same prompts on a broadly trained conversational model. Score factual correctness, instruction following and follow-up questions. A general-purpose chatbot can work across many topics and use previous turns. That capability requires much broader learning than the V2 dataset supports.
 
