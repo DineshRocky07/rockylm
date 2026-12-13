@@ -55,6 +55,23 @@ To retrain from V3 and replace the local personal checkpoint:
 .\.venv\Scripts\python.exe -B v4/personal.py --train --test
 ~~~
 
+## Why reuse old weights, and what is an epoch?
+
+~~~mermaid
+flowchart LR
+    A["V3 learned weights"] --> B["Copy into V4 and initialize new character rows"]
+    B --> C["Read all 14 examples in one batch"]
+    C --> D["One weight update completes one epoch here"]
+    D -->|Repeat until 600 epochs| C
+    D -->|Finished| E["Save personal.pt"]
+~~~
+
+We started from V3 because it had already practiced predicting characters. Fine-tuning lets us test whether those learned patterns help with dialogue. Training from random weights on the same examples would be the comparison needed to measure that benefit.
+
+One epoch means one complete pass through the dataset. Clock time is measured in seconds or minutes. Here 14 examples × 600 passes = 8,400 example presentations. Each pass used a single batch, so the optimizer updated the weights 600 times. Repetition gave the model more practice with the same 14 conversations.
+
+**Quick revision:** ask “what is an epoch?” Then use /reset and ask “explain epoch”. The meaning is similar. Compare the replies to see whether the model can handle a change of wording.
+
 ## What did it actually learn?
 
 The model reproduced 14 of 14 training replies exactly. All three new prompts in the first check produced incorrect answers. For example, “explain epoch” produced “am rockylm.” The successful dialogue shows memorization and use of a supplied previous question. Reliable answers to unfamiliar questions remain an open problem. Personal document retrieval and live lookups are future work.
