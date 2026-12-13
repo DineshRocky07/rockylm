@@ -1,5 +1,38 @@
 # RockyLM · A tiny language model from scratch
 
+## Morning self-test
+
+**V1–V5 experiments complete.** Use the saved checkpoints on this laptop. The commands below run inference and checks without training. Read [V5 results](v5/README.md) for the pretrained comparison.
+
+~~~mermaid
+flowchart LR
+ A["V1 · Mix clues"] --> B["V2 · Generate"]
+ B --> C["V3 · Compare losses"]
+ C --> D["V4 · Try new wording"]
+ D --> E["V5 · Explain the difference"]
+~~~
+
+~~~powershell
+cd C:\Void\RockyLM
+py -3 model.py
+.\.venv\Scripts\python.exe -B v2/generate.py "rocky "
+.\.venv\Scripts\python.exe -B v3/compare.py
+.\.venv\Scripts\python.exe -B v4/personal.py --test
+~~~
+
+| Check | Expected on the saved run | Explain in your own words |
+| --- | --- | --- |
+| V1 | [5, 6] | Why does changing a hidden future letter have zero effect? |
+| V2 | rocky cuts the cake. | How does one predicted character become part of the next input? |
+| V3 | New-phrase loss 1.269 to 0.587, original loss 0.555 to 0.641 | What improved and what slipped? |
+| V4 | 14/14 practiced answers, then mistakes on new wording | Why can a low training loss hide poor generalization? |
+| V5 | Compare the sampling table in the linked guide | What changes when k goes from 1 to 3? |
+
+For a live conversation run **.\.venv\Scripts\python.exe -B v4/personal.py**. Type **what is an epoch**, then **example**, then **/reset**, then **explain epoch**. Finish with **/quit**. The last question exposes the model's difficulty with paraphrases. A working experiment can produce a wrong answer.
+
+Future work includes personal document retrieval, live information and more reliable conversations.
+
+
 **[V5 · Sampling, overfitting and three local models](v5/README.md)**
 
 **[V4 · Try the personal conversation experiment](v4/README.md)**
@@ -41,12 +74,6 @@ Try **rocky cuts** with a space after cuts, then **what is your name?**. [The ex
 | "what is your name?" | k at 92.54% | "k." |
 
 The second example shows why a high next-letter probability can still produce a poor answer. The training set contained twelve name-and-action sentences. Both w and ? map to the unknown ID. The model learned patterns in those sentences and has no examples of how to answer a question.
-
-## Future experiments · Unscheduled
-
-- [x] **Fine-tuning lab.** Keep the V2 checkpoint as a baseline. Train a copy on a small set of new examples using supported characters. Hold some examples back. Compare before and after on the same prompts, including old examples to check for forgetting.
-- [ ] **Small dialogue experiment.** Design a turn format, handle missing characters, train on examples of a narrow task and test unseen paraphrases. Add conversation history and a stopping rule.
-- [ ] **General-purpose chatbot comparison.** Try the same prompts on a broadly trained conversational model. Score factual correctness, instruction following and follow-up questions. A general-purpose chatbot can work across many topics and use previous turns. That capability requires much broader learning than the V2 dataset supports.
 
 ## Where the neuron formula lives
 
