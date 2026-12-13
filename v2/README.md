@@ -30,3 +30,7 @@ From the repository root run **.\.venv\Scripts\python.exe v2/model.py** using th
 Run **.\.venv\Scripts\python.exe v2/train.py** from the repository root. [Read train.py](train.py). The script combines four names with four actions, reserving four whole sentences for validation. The vocabulary comes from the twelve training sentences. Each update compares every predicted letter with its shifted target and uses the resulting gradients to adjust the decoder weights. Padding positions are excluded from the loss.
 
 Read the step-zero and step-120 validation losses together. Lower means the decoder assigned higher probability, on average in log space, to the actual next letters. The smoothed bigram predictor uses only the previous letter and is scored on the same validation targets. This small experiment tests new combinations of familiar phrases. The script saves rockylm-v2.pt locally and checks that reloading it reproduces the scores. The next lesson uses that file to generate text.
+
+### Lesson 4 · Generate a sentence
+
+Run **.\.venv\Scripts\python.exe v2/generate.py "rocky "** from the RockyLM folder after training. [The generator](generate.py) loads rockylm-v2.pt, which stores the weights, vocabulary and model settings. It picks the highest-scoring known character, appends it and repeats until a period or 40 new characters. The practice data covers short sentences with names and actions. A conversation needs dialogue examples and a loop that tracks turns.
