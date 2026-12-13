@@ -74,6 +74,18 @@ One epoch means one complete pass through the dataset. Clock time is measured in
 
 **Quick revision:** ask “what is an epoch?” Then use /reset and ask “explain epoch”. The meaning is similar. Compare the replies to see whether the model can handle a change of wording.
 
+## Why does it answer one question well and another badly?
+
+~~~mermaid
+flowchart LR
+    A["14 examples repeated 600 times"] --> B["who are you"]
+    A --> C["who is dinesh"]
+    B --> D["Practiced reply: i am rockylm."]
+    C --> E["Unfamiliar question: garbled reply"]
+~~~
+
+Imagine practicing the same 14 flashcards 600 times. You might remember every answer but still get stuck on a new question. RockyLM saw “who are you” paired with “i am rockylm.” Its examples never explained who Dinesh is. It still chooses one character at a time, so it can produce nonsense. Repeating the same cards gives more practice with those cards. Learning to handle different wording needs varied examples, and answering personal questions needs access to the relevant facts.
+
 ## What did it actually learn?
 
 The model reproduced 14 of 14 training replies exactly. All three new prompts in the first check produced incorrect answers. For example, “explain epoch” produced “am rockylm.” The successful dialogue shows memorization and use of a supplied previous question. Reliable answers to unfamiliar questions remain an open problem. Personal document retrieval and live lookups are future work.
