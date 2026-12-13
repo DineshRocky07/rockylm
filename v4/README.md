@@ -25,6 +25,26 @@ flowchart TD
 
 V2 and V3 are tiny character-level models. They learn text continuation. The office demo below fine-tunes the V3 weights on narrow labels. It has no conversation history, project lookup or live data connection. A chat loop alone cannot teach general knowledge.
 
+## How do I check what works today?
+
+With the existing checkpoint, open PowerShell and run:
+
+~~~powershell
+cd C:\Void\RockyLM
+.\.venv\Scripts\python.exe -B v4/chat.py --test
+.\.venv\Scripts\python.exe -B v4/chat.py
+~~~
+
+The first command after changing folders checks six unseen tickets. The second opens the terminal. Try these inputs one at a time, then enter /quit.
+
+| Input | Verified result | What it shows |
+| --- | --- | --- |
+| my account is locked | access | Recognizes a familiar example |
+| hello | review | No conversational greeting |
+| what is an epoch | review | No explanation of the concept |
+
+The program only accepts access or hardware as generated labels. It returns review otherwise. A successful personal Q&A test will need a free-text answer, then a follow-up that uses the previous turn. A current-information question will also need a verified live source.
+
 ## Optional lab · Office ticket classification
 
 The original scripts and commands below remain available for studying supervised fine-tuning. The local file rockylm-v4.pt contains the ticket experiment.
