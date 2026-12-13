@@ -1,0 +1,38 @@
+[
+  {
+    "question": "what is an epoch",
+    "answer": "one pass over the data.",
+    "seconds": 0.031,
+    "stop": "newline or character limit"
+  },
+  {
+    "question": "explain epoch",
+    "answer": "am rockylm.",
+    "seconds": 0.016,
+    "stop": "newline or character limit"
+  },
+  {
+    "question": "what is a neuron",
+    "answer": "roy of of ty.",
+    "seconds": 0.017,
+    "stop": "newline or character limit"
+  },
+  {
+    "question": "what is two plus two",
+    "answer": "cove ron inpr cupa a oe a r ta aeieo",
+    "seconds": 0.05,
+    "stop": "newline or character limit"
+  },
+  {
+    "question": "what is a token in a language model",
+    "answer": "ce.",
+    "seconds": 0.006,
+    "stop": "newline or character limit"
+  },
+  {
+    "question": "what is an epoch in machine learning",
+    "answer": "onete once.",
+    "seconds": 0.02,
+    "stop": "newline or character limit"
+  }
+]

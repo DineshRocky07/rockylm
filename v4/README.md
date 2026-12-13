@@ -1,5 +1,7 @@
 # V4 · Personal conversations with RockyLM
 
+**[V5 · Sampling, overfitting and three local models](../v5/README.md)**
+
 **Run a two-turn experiment.** Ask about an epoch, then type the single word “example”. Repeat with a token. The same follow-up can lead to different answers because the program includes the previous question.
 
 ~~~mermaid

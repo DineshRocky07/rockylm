@@ -1,0 +1,38 @@
+[
+  {
+    "question": "what is an epoch",
+    "answer": "An epoch is a specific time period in the history of the universe, typically defined as the time when the universe was in its current state. It's a crucial point in the history of the cosmos, marking the beginning of the universe's evolution.\n",
+    "seconds": 6.669,
+    "stop": "stop"
+  },
+  {
+    "question": "explain epoch",
+    "answer": "The Epoch is a fundamental concept in computer science and physics that describes the time when a specific system or process was created or when a particular event occurred. It's a crucial concept for understanding how computers work and how they interact with the world.\n",
+    "seconds": 0.925,
+    "stop": "stop"
+  },
+  {
+    "question": "what is a neuron",
+    "answer": "A neuron is a basic unit of electrical and chemical signaling in the nervous system. It's a single-cell structure that receives and transmits signals.\n",
+    "seconds": 0.647,
+    "stop": "stop"
+  },
+  {
+    "question": "what is two plus two",
+    "answer": "Two plus two is two + two.\n",
+    "seconds": 0.285,
+    "stop": "stop"
+  },
+  {
+    "question": "what is a token in a language model",
+    "answer": "In a language model, a token is a unit of data that represents a specific piece of information or a piece of text. It's essentially a small, fixed-length string of characters that the model processes during its training.\n",
+    "seconds": 0.886,
+    "stop": "stop"
+  },
+  {
+    "question": "what is an epoch in machine learning",
+    "answer": "An epoch in machine learning is a specific time point in the training process where a model is evaluated and the model's performance is measured. It's a crucial step in the learning process, as it allows the model to learn from the data and refine its predictions.\n",
+    "seconds": 0.998,
+    "stop": "stop"
+  }
+]

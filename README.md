@@ -1,5 +1,7 @@
 # RockyLM · A tiny language model from scratch
 
+**[V5 · Sampling, overfitting and three local models](v5/README.md)**
+
 **[V4 · Try the personal conversation experiment](v4/README.md)**
 
 **[V3 · Fine-tune a copy and compare the two checkpoints](v3/README.md)**

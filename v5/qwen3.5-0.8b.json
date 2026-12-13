@@ -1,0 +1,38 @@
+[
+  {
+    "question": "what is an epoch",
+    "answer": "In the context of computer science, **an epoch** refers to a specific period of time within a programming language or software development lifecycle. It is essentially a \"time unit\" used to measure progress and track changes in code.\n\nHere are the key aspects of what makes an epoch important:\n\n### 1. The Core Concept\nAn epoch represents a distinct interval where the compiler, interpreter, or runtime environment operates consistently. During this time, the system's behavior remains stable, allowing developers to write code with confidence that it will run correctly without needing constant debugging for minor bugs.\n\n*   **",
+    "seconds": 12.845,
+    "stop": "length"
+  },
+  {
+    "question": "explain epoch",
+    "answer": "In the context of computer science, **epoch** is a fundamental concept in **computer architecture**, specifically referring to the sequence of time periods during which a processor's hardware functions. It is often used interchangeably with the term **\"clock cycle\"** or \"cycle,\" but it emphasizes the *duration* and *frequency* of these cycles rather than just the speed of execution.\n\nHere is a detailed breakdown of what an epoch is, how it works, and why it matters:\n\n### 1. Definition\nAn **epoch** is a specific time interval within which a computer processor performs one complete cycle",
+    "seconds": 6.065,
+    "stop": "length"
+  },
+  {
+    "question": "what is a neuron",
+    "answer": "A **neuron** (from the Greek *neos* meaning \"new\" and *neres* meaning \"nerve\") is the fundamental structural and functional unit of the nervous system. It is responsible for transmitting electrical signals across synapses to process information, coordinate responses, and maintain homeostasis in living organisms.\n\nHere is a breakdown of what makes up a neuron:\n\n### 1. Structure\nA typical neuron consists of three main parts:\n*   **Cell Body (Soma):** The large central part where most of the protein synthesis occurs. It contains the nucleus and org",
+    "seconds": 5.893,
+    "stop": "length"
+  },
+  {
+    "question": "what is two plus two",
+    "answer": "Two plus two equals **four**.\n\nIn math, addition means combining quantities. When you add 2 and 2 together:\n$$2 + 2 = 4$$\n\nThis is a fundamental concept in arithmetic and can be used to solve problems involving sums of numbers.",
+    "seconds": 2.897,
+    "stop": "stop"
+  },
+  {
+    "question": "what is a token in a language model",
+    "answer": "In the context of **Language Models**, a **token** (or word) is the fundamental unit of representation used to describe and process text. Think of it as the \"letters\" or \"words\" that make up sentences, but processed by an AI rather than read directly by humans.\n\nHere is a breakdown of how tokens work:\n\n### 1. The Core Concept\nA token is a sequence of characters (usually letters) that represents a specific meaning or concept in the text. For example, if you are reading \"The quick brown fox jumps over the lazy dog,\" the AI doesn",
+    "seconds": 6.107,
+    "stop": "length"
+  },
+  {
+    "question": "what is an epoch in machine learning",
+    "answer": "In the context of **machine learning**, an **epoch** refers to a complete pass through and evaluation of a dataset. It represents one full cycle where the model processes all training examples, making predictions, calculating loss (error), and updating its parameters.\n\nHere is a breakdown of how it works:\n\n### 1. The Core Concept\nThink of training as a series of steps. An **epoch** is the end of that step. During an epoch:\n*   The model sees all data points in the dataset.\n*   It trains on these examples to minimize its error.",
+    "seconds": 6.043,
+    "stop": "length"
+  }
+]
