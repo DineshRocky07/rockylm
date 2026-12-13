@@ -1,4 +1,33 @@
-# V4 · Teach RockyLM to classify office tickets
+# V4 · RockyLM personal Q&A
+
+**Goal:** ask RockyLM a question in everyday language, get an answer, and ask a follow-up. This is the planned personal assistant stage. The code currently in this folder is an optional classification exercise.
+
+~~~mermaid
+flowchart TD
+    A["My question"] --> B["Include recent conversation"]
+    B --> C{"What evidence is needed?"}
+    C -->|Personal project| D["Look up selected notes or code"]
+    C -->|Current facts| E["Fetch current information from a trusted source"]
+    C -->|General explanation| F["Use the language model"]
+    D --> F
+    E --> F
+    F --> G["Answer or explain what is missing"]
+    G --> H["Use the answer in the next turn"]
+~~~
+
+## What should a personal assistant do?
+
+- Explain a concept. Ask “What is an epoch?” then “How many did we use in V3?” Check that it follows the topic and can use the training record.
+- Answer a project question. Ask “Which version had lower loss on our original examples?” Check the numbers against the saved comparison.
+- Answer a time-sensitive question. Ask “What is the latest commit on my project?” Check the live source and include a link and retrieval time. If the source is unavailable, explain the gap.
+
+## What has actually been built?
+
+V2 and V3 are tiny character-level models. They learn text continuation. The office demo below fine-tunes the V3 weights on narrow labels. It has no conversation history, project lookup or live data connection. A chat loop alone cannot teach general knowledge.
+
+## Optional lab · Office ticket classification
+
+The original scripts and commands below remain available for studying supervised fine-tuning. The local file rockylm-v4.pt contains the ticket experiment.
 
 ## Quick visual review
 

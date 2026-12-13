@@ -85,7 +85,7 @@ Treat the two sets as two quizzes. On new patterns the loss fell from 1.269 to 0
 
 An IT team collects reviewed tickets, removes sensitive details and labels each request with a team. The example “my account is locked” gets the label “access”. The team fine-tunes a copy of a model on these pairs. It then tests fresh phrasings and measures how often the predicted team matches a human label. Once deployed, a new ticket gets a prediction using saved weights. Staff review unclear cases and can add corrected examples to a future training run.
 
-[Next lesson · Format a request and the expected reply](../v4/README.md)
+[Next lesson · Personal Q&A roadmap](../v4/README.md)
 
 ## Why fine-tune if a system prompt can give instructions?
 
@@ -105,4 +105,4 @@ Suppose the model repeatedly misroutes “badge reader offline” even after you
 
 ### How this applies to RockyLM
 
-V3 practiced changing weights on six new sentences. V4 begins with examples of requests and replies. The tiny character decoder has learned sentence continuations and has no built-in system role. Writing an instruction into its input gives it more characters to continue. It needs examples or prior training to learn what those instructions mean. The ticket example above is a proposed experiment.
+V3 practiced changing weights on six new sentences. V4 outlines the personal assistant goal. The tiny character decoder has learned sentence continuations and has no built-in system role. Writing an instruction into its input gives it more characters to continue. It needs examples or prior training to learn what those instructions mean. The optional ticket lab demonstrates a narrow classification task.
