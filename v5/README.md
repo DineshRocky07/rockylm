@@ -83,3 +83,17 @@ cd C:\Void\RockyLM
 ~~~
 
 Use /quit to leave each interactive session. [Read the comparison code](benchmark.py). A fresh checkout needs a locally trained V4 personal checkpoint first. No model weights are stored in the result files.
+
+## How does a large language model learn to chat?
+
+~~~mermaid
+flowchart LR
+    A["Many kinds of text"] --> B["Practice predicting the next token"]
+    B --> C["Learn from instructions and examples of good replies"]
+    C --> D["Test on new questions"]
+    D --> E["Use a prompt to generate a reply"]
+~~~
+
+RockyLM is a real, tiny language model. V2 practiced next-character prediction on twelve sentences. V4 practiced fourteen dialogues. A large model learns from much more varied text with many more adjustable weights. Later training teaches it to follow instructions and give useful replies. Testing with fresh questions checks how well it can apply what it learned.
+
+For example, seeing many ways of asking for a definition can help a model connect “explain epoch” with “what is an epoch?” A personal assistant can also retrieve a relevant note when the answer depends on a private fact, such as your current project.
