@@ -1,0 +1,16 @@
+[
+  ["", "hello", "hi rocky."],
+  ["", "hi", "hi rocky."],
+  ["", "who are you", "i am rockylm."],
+  ["", "what is your name", "i am rockylm."],
+  ["", "who am i", "you are rocky."],
+  ["", "what is an epoch", "one pass over the data."],
+  ["", "define epoch", "one pass over the data."],
+  ["", "what is a token", "a piece of text."],
+  ["", "define token", "a piece of text."],
+  ["", "what is loss", "it scores a prediction."],
+  ["", "what is a weight", "it scales an input."],
+  ["what is an epoch", "example", "read all six lines once."],
+  ["what is a token", "example", "a letter in cup."],
+  ["", "example", "which topic?"]
+]

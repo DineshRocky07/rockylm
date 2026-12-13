@@ -1,49 +1,65 @@
-# V4 · RockyLM personal Q&A
+# V4 · Personal conversations with RockyLM
 
-**Goal:** ask RockyLM a question in everyday language, get an answer, and ask a follow-up. This is the planned personal assistant stage. The code currently in this folder is an optional classification exercise.
+**Run a two-turn experiment.** Ask about an epoch, then type the single word “example”. Repeat with a token. The same follow-up can lead to different answers because the program includes the previous question.
 
 ~~~mermaid
 flowchart TD
-    A["My question"] --> B["Include recent conversation"]
-    B --> C{"What evidence is needed?"}
-    C -->|Personal project| D["Look up selected notes or code"]
-    C -->|Current facts| E["Fetch current information from a trusted source"]
-    C -->|General explanation| F["Use the language model"]
-    D --> F
-    E --> F
-    F --> G["Answer or explain what is missing"]
-    G --> H["Use the answer in the next turn"]
+  A["V3 weights"] --> C["Learn the answer characters"]
+  B["14 example dialogues"] --> C
+  C --> D["Save personal.pt"]
+  D --> E["Load the personal model"]
+  F["Previous question + current question"] --> G["Encode characters"]
+  G --> H["Predict next character"]
+  E --> H
+  H --> I{"Newline or 36 characters?"}
+  I -->|No| J["Append character to context"]
+  J --> H
+  I -->|Yes| K["Display reply and remember current question"]
+  K -->|Next turn| F
 ~~~
 
-## What should a personal assistant do?
+## Try it now
 
-- Explain a concept. Ask “What is an epoch?” then “How many did we use in V3?” Check that it follows the topic and can use the training record.
-- Answer a project question. Ask “Which version had lower loss on our original examples?” Check the numbers against the saved comparison.
-- Answer a time-sensitive question. Ask “What is the latest commit on my project?” Check the live source and include a link and retrieval time. If the source is unavailable, explain the gap.
-
-## What has actually been built?
-
-V2 and V3 are tiny character-level models. They learn text continuation. The office demo below fine-tunes the V3 weights on narrow labels. It has no conversation history, project lookup or live data connection. A chat loop alone cannot teach general knowledge.
-
-## How do I check what works today?
-
-With the existing checkpoint, open PowerShell and run:
+Run from the project root with the existing local checkpoint. On a fresh checkout, build V2 and V3 first, then run the training command below.
 
 ~~~powershell
-cd C:\Void\RockyLM
-.\.venv\Scripts\python.exe -B v4/chat.py --test
-.\.venv\Scripts\python.exe -B v4/chat.py
+.\.venv\Scripts\python.exe -B v4/personal.py
 ~~~
 
-The first command after changing folders checks six unseen tickets. The second opens the terminal. Try these inputs one at a time, then enter /quit.
+| Type this in order | Observed result |
+| --- | --- |
+| what is an epoch? | one pass over the data. |
+| example | read all six lines once. |
+| /reset | Clears the previous question |
+| what is a token? | a piece of text. |
+| example | a letter in cup. |
+| /quit | Ends the session |
 
-| Input | Verified result | What it shows |
-| --- | --- | --- |
-| my account is locked | access | Recognizes a familiar example |
-| hello | review | No conversational greeting |
-| what is an epoch | review | No explanation of the concept |
+## How the parts fit
 
-The program only accepts access or hardware as generated labels. It returns review otherwise. A successful personal Q&A test will need a free-text answer, then a follow-up that uses the previous turn. A current-information question will also need a verified live source.
+1. [personal.json](personal.json) contains example triples — previous question, current question and desired response. An empty first field starts a topic. These are teaching examples, never a lookup table for live answers.
+2. [personal.py](personal.py) loads the V3 checkpoint and reuses the vocabulary expansion and answer masking functions from [train_chat.py](train_chat.py). The ticket checkpoint is a separate experiment. The training loop uses 600 full-batch updates on 14 examples. The loss applies to the reply and its closing newline.
+3. At inference, the prompt can look like “what is an epoch|example:”. The decoder predicts a character, appends it and repeats. It uses the most recent 64 characters. Only the previous user question is carried into the next turn. Use /reset when switching topics.
+4. The default temperature of zero chooses the highest score. With positive temperature, top-k keeps the highest k candidates and temperature changes how evenly probability is spread among them. Lower positive values favor the strongest choice.
+
+## Reproduce the checks
+
+~~~powershell
+.\.venv\Scripts\python.exe -B v4/personal.py --test
+.\.venv\Scripts\python.exe -B v4/personal.py --temperature 0.7 --top-k 3
+~~~
+
+To retrain from V3 and replace the local personal checkpoint:
+
+~~~powershell
+.\.venv\Scripts\python.exe -B v4/personal.py --train --test
+~~~
+
+## What did it actually learn?
+
+The model reproduced 14 of 14 training replies exactly. All three new prompts in the first check produced incorrect answers. For example, “explain epoch” produced “am rockylm.” The successful dialogue shows memorization and use of a supplied previous question. Reliable answers to unfamiliar questions remain an open problem. Personal document retrieval and live lookups are future work.
+
+**V5 comparison prompts:** start a fresh session for each of “what is an epoch”, “explain epoch”, “what is a neuron” and “what is two plus two”. Record the raw replies, check factual correctness, and flag the first prompt as a familiar example.
 
 ## Optional lab · Office ticket classification
 
