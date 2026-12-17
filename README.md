@@ -1,5 +1,79 @@
 # RockyLM · From one neuron to a conversation
 
+## 10-minute quick start
+
+**RockyLM predicts one character at a time.** During training it sees the correct next character and adjusts its weights. During generation it adds its own prediction to the text and repeats.
+
+~~~mermaid
+flowchart LR
+    A["Read cu"] --> B["Score possible letters"]
+    B --> C["Training: check against t in cut"]
+    C --> D["Adjust weights"]
+    B --> E["Generation: choose p"]
+    E --> F["Read cup and predict again"]
+~~~
+
+**Setup · 1 minute.** On the original laptop, open PowerShell. Run these lines once and keep the same window open. The exercises use your saved models. For a fresh checkout, see [Build from scratch](#build-from-scratch).
+
+~~~powershell
+cd C:\Void\RockyLM
+$python = ".\.venv\Scripts\python.exe"
+~~~
+
+### 1 · See learning happen · 2 minutes
+
+Imagine the practice word is **cut**. Show the model **cu**. How much probability does it give the correct letter **t**?
+
+~~~powershell
+& $python -B train_output.py
+~~~
+
+| One update | Probability of t | Loss (mistake score) |
+| --- | ---: | ---: |
+| Before | 11.9% | 2.127 |
+| After | 28.4% | 1.259 |
+
+The model still prefers p, but the chance it gives t has grown. This tiny example changes two rows of weights in memory. Your saved checkpoints stay intact.
+
+### 2 · Generate a sentence · 2 minutes
+
+~~~powershell
+& $python -B v2/generate.py "rocky "
+~~~
+
+Keep the space after rocky. The saved model printed **rocky cuts the cake.** You supplied the first word. The model added c, then u, then t, continuing until the period. A **checkpoint** is the saved file containing its learned weights, settings and vocabulary.
+
+### 3 · Test understanding · 4 minutes
+
+~~~powershell
+& $python -B v4/personal.py
+~~~
+
+Once you see **You:**, type the entries in the left column one at a time. Try predicting the reply before looking right.
+
+| You type | Observed result |
+| --- | --- |
+| what is an epoch | one pass over the data. |
+| example | read all six lines once. |
+| /reset | Clears the previous question |
+| explain epoch | am rockylm. |
+| /quit | Returns to PowerShell |
+
+The first question was in the training set. The last asks for the same idea using new wording. RockyLM reproduced a practiced reply and struggled with the paraphrase. This is what **generalization** tests.
+
+### 4 · Explain it back · 1 minute
+
+<details>
+<summary>What changes during training? What grows during generation? Why did the last reply fail?</summary>
+
+Training adjusts the weights. Generation grows the text while the weights stay fixed. RockyLM practiced just 14 dialogue examples, so a familiar answer can be easy to repeat and hard to produce when the wording changes.
+
+</details>
+
+**Finished the quick start?** [Open the eight lessons](#morning-self-test) for the math and code, or [compare RockyLM with Gemma and Qwen](v5/README.md).
+
+---
+
 **Revision guide · V1–V5**
 
 Open one lesson at a time. Predict what the code will print, run it, then expand **Check your answer**. All results below come from the original laptop runs unless marked as examples.
